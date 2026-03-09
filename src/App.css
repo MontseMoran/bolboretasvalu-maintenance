@@ -1,28 +1,102 @@
 #root {
   min-height: 100vh;
+  height: 100dvh;
   margin: 0;
   padding: 0;
+  overflow: clip;
 }
 
 .maintenance {
-  min-height: 100vh;
+  position: relative;
+  min-height: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  overflow: clip;
+  background: radial-gradient(circle at 10% 20%, #fff7ed 0%, #fde68a 35%, #f0f9ff 100%);
+}
+
+.maintenance::before,
+.maintenance::after {
+  content: '';
+  position: absolute;
+  width: min(45vw, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: drift 14s ease-in-out infinite;
+}
+
+.maintenance::before {
+  background: #22d3ee;
+  top: -12%;
+  left: -10%;
+}
+
+.maintenance::after {
+  background: #f97316;
+  bottom: -14%;
+  right: -8%;
+  animation-delay: -7s;
+}
+
+.maintenance__card {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   text-align: center;
   gap: 1rem;
-  padding: 2rem;
+  width: min(860px, 100%);
+  padding: 2.5rem 2rem;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 24px 46px rgba(15, 23, 42, 0.15);
+  animation: card-in 600ms ease-out;
+  isolation: isolate;
+}
+
+.maintenance__card::before {
+  content: '';
+  position: absolute;
+  top: -140%;
+  left: -35%;
+  width: 45%;
+  height: 380%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 35%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.07) 65%,
+    transparent 100%
+  );
+  transform: rotate(20deg);
+  pointer-events: none;
+  animation: shine 7s ease-in-out infinite;
 }
 
 .maintenance h1 {
   margin: 0;
   font-size: 3rem;
+  background: linear-gradient(90deg, #0f172a, #0e7490, #ea580c, #0f172a);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: title-flow 8s linear infinite;
 }
 
 .maintenance p {
   margin: 0;
   max-width: 46ch;
   line-height: 1.5;
-  color: #4b5563;
+  color: #334155;
   font-size: 1.35rem;
 }
 
@@ -30,10 +104,99 @@
   height: 16rem;
   width: auto;
   padding: 0;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+  filter: drop-shadow(0 12px 26px rgba(14, 116, 144, 0.32));
+  animation: float 5s ease-in-out infinite, glow 3.8s ease-in-out infinite;
+}
+
+.logo-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(18px, -24px) scale(1.08);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 12px 26px rgba(14, 116, 144, 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 16px 34px rgba(249, 115, 22, 0.38));
+  }
+}
+
+@keyframes shine {
+  0%,
+  78%,
+  100% {
+    transform: translateX(-180%) rotate(20deg);
+    opacity: 0;
+  }
+
+  84% {
+    opacity: 0.95;
+  }
+
+  92% {
+    transform: translateX(360%) rotate(20deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes title-flow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 240% 50%;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (max-width: 480px) {
+  .maintenance {
+    padding: 1.25rem;
+  }
+
+  .maintenance__card {
+    padding: 1.75rem 1.1rem;
+    border-radius: 20px;
+  }
+
   .maintenance h1 {
     font-size: 2.1rem;
   }
