@@ -1,0 +1,48 @@
+#root {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.maintenance {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.maintenance h1 {
+  margin: 0;
+  font-size: 3rem;
+}
+
+.maintenance p {
+  margin: 0;
+  max-width: 46ch;
+  line-height: 1.5;
+  color: #4b5563;
+  font-size: 1.35rem;
+}
+
+.logo {
+  height: 16rem;
+  width: auto;
+  padding: 0;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+}
+
+@media (max-width: 480px) {
+  .maintenance h1 {
+    font-size: 2.1rem;
+  }
+
+  .maintenance p {
+    font-size: 1.1rem;
+  }
+
+  .logo {
+    height: 12rem;
+  }
+}
