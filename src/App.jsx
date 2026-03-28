@@ -11,7 +11,7 @@ function App() {
         <h1>Bolboretas Valú</h1>
         <p>
           Para mejorar la experiencia, esta página queda en mantenimiento hasta
-          el 27/03.
+          el 03/04.
         </p>
       </section>
     </main>
